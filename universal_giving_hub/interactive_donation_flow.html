@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Philanthropy Gallery | Interactive Donation Flow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e2e2e3",
+                        "primary-fixed": "#d6e4f9",
+                        "on-surface": "#1a1c1d",
+                        "primary-container": "#0f1c2c",
+                        "on-primary-container": "#778598",
+                        "tertiary": "#000000",
+                        "tertiary-fixed": "#ffdea6",
+                        "surface-container": "#eeeeef",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f3f3f4",
+                        "secondary-fixed-dim": "#95d3ba",
+                        "tertiary-container": "#271900",
+                        "on-surface-variant": "#44474c",
+                        "on-tertiary-container": "#a37e35",
+                        "secondary-container": "#adedd3",
+                        "outline": "#74777d",
+                        "background": "#f9f9fa",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#271900",
+                        "surface-dim": "#dadadb",
+                        "on-tertiary-fixed-variant": "#5e4200",
+                        "inverse-surface": "#2f3132",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#bac8dc",
+                        "primary": "#000000",
+                        "surface-container-high": "#e8e8e9",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ecc070",
+                        "outline-variant": "#c4c6cc",
+                        "on-secondary-container": "#306d58",
+                        "on-primary-fixed": "#0f1c2c",
+                        "error-container": "#ffdad6",
+                        "surface": "#f9f9fa",
+                        "surface-tint": "#525f71",
+                        "secondary-fixed": "#b0f0d6",
+                        "on-secondary-fixed-variant": "#0b513d",
+                        "on-background": "#1a1c1d",
+                        "primary-fixed-dim": "#bac8dc",
+                        "surface-variant": "#e2e2e3",
+                        "on-secondary-fixed": "#002117",
+                        "secondary": "#2b6954",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#3a4859",
+                        "surface-bright": "#f9f9fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Newsreader"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-shadow {
+            box-shadow: 0 32px 32px -4px rgba(26, 28, 29, 0.06);
+        }
+        .glass-nav {
+            background: rgba(249, 249, 250, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 glass-nav">
+<div class="flex justify-between items-center px-12 py-6 max-w-[1920px] mx-auto">
+<a href="index.html" class="font-serif text-2xl font-bold tracking-tighter text-[#0D1B2A] dark:text-white">Philanthropy Gallery</a>
+<div class="hidden md:flex gap-12 items-center">
+<a class="font-serif text-lg tracking-tight text-[#1a1c1d] hover:text-[#2b6954] transition-colors duration-300" href="donation_categories.html">Exhibits</a>
+<a class="font-serif text-lg tracking-tight text-[#1a1c1d] hover:text-[#2b6954] transition-colors duration-300" href="impact_dashboard.html">Impact</a>
+<a class="font-serif text-lg tracking-tight text-[#1a1c1d] hover:text-[#2b6954] transition-colors duration-300" href="#">About</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-on-surface">account_balance_wallet</button>
+<button onclick="window.location.href='donation_flow.html'" class="bg-secondary text-on-secondary px-8 py-2.5 font-bold tracking-widest text-xs uppercase rounded-sm hover:translate-y-[-1px] transition-transform duration-200">Donate</button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-24 px-12 max-w-[1920px] mx-auto grid grid-cols-12 gap-16">
+<!-- Main Content Area: Step Selection -->
+<div class="col-span-12 lg:col-span-8">
+<!-- Dynamic Progress Bar -->
+<div class="mb-16">
+<div class="flex justify-between items-end mb-4">
+<h1 class="font-headline text-5xl font-light tracking-tight">Curate Your Contribution</h1>
+<span class="font-label text-xs tracking-widest uppercase opacity-60">Step 02 / 04</span>
+</div>
+<div class="h-[2px] w-full bg-surface-container-highest relative overflow-hidden">
+<div class="absolute left-0 top-0 h-full bg-secondary w-1/2 transition-all duration-700 ease-in-out"></div>
+</div>
+</div>
+<!-- Bento Selection Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Active Card Example -->
+<div class="group relative aspect-[4/5] bg-surface-container-lowest overflow-hidden transition-all duration-500 hover:editorial-shadow border border-secondary/20">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90" data-alt="Black and white artistic photograph of hands holding clean water in a rustic setting with dramatic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwU2yJ03ykmiPy1PoqrSb7MSERGUs8uxHBlAcCfLJwj7V9TaC-lJIk5Ni_qvhJE-SbyhtuISAYc78yWD3LNLWtfSP2oQJiA6KEqw-epEpvycMyfhFMAwlsTqIONqJN_6QKkfg3HXqFbWES3QqQyed1NXN7HvsPvgqhoP6YTjYT54oSzrgUAIC9EjXRnfRr8zWcSaFK0RfdoZpAt8uppm3hEFLY7R0YCW2dhX8fy1i5ZxOgqhGc426ffrhUuf3VDS8F51yOjke8xSM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+<div class="absolute inset-0 flex flex-col justify-end p-8 text-white">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="font-label text-[10px] tracking-[0.2em] uppercase text-secondary-fixed mb-2 block">Global Crisis</span>
+<h3 class="font-headline text-3xl italic mb-2">Pure Water Access</h3>
+</div>
+<div class="bg-secondary text-white p-2 rounded-full scale-110">
+<span class="material-symbols-outlined block" data-weight="fill">check_circle</span>
+</div>
+</div>
+<p class="font-body text-sm text-white/70 leading-relaxed mb-6">Investing in sustainable filtration systems for remote communities in sub-Saharan Africa.</p>
+<div class="flex items-center gap-4">
+<button class="bg-white text-primary px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-secondary hover:text-white transition-colors">Adjust Grant</button>
+<span class="font-headline italic text-xl">$1,250.00</span>
+</div>
+</div>
+</div>
+<!-- Interactive Inactive Card -->
+<div class="group relative aspect-[4/5] bg-surface-container-low overflow-hidden transition-all duration-500 hover:editorial-shadow cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105" data-alt="Lush green botanical garden interior with glass ceiling and soft natural morning light illuminating tropical ferns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0eWKxdcpMuH_aR6KytaNSawyk0_Fdi0yg-GyF1_p3G7N9yBS5Fm23b8oy47E-6rajy1FXeyoyojrH8iUd_OVRPIyFzpYStg2vO5ZH4QgUhUv_AJx3SzFjfe5cOvrDbcZMCTSrXC12zCeZOkNsOWtWEBv7sBaO0wEXpHHbUEss4mg8mr_R__wOWNvqNk115R3Zn1j4ShgzsPjYE3iWQ9jiKnWQnqKQpno-CjECpXdz-rU2Ik_dGgQhFos9_f_y2B3ATtrwgnHTAns"/>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-500"></div>
+<div class="absolute inset-0 flex flex-col justify-end p-8 text-white opacity-60 group-hover:opacity-100 transition-opacity duration-500">
+<span class="font-label text-[10px] tracking-[0.2em] uppercase mb-2 block">Ecological Heritage</span>
+<h3 class="font-headline text-3xl italic mb-2">Reforestation</h3>
+<p class="font-body text-sm text-white/70 leading-relaxed mb-6">Preserving 40,000 hectares of primary rainforest through community-led protection programs.</p>
+<div class="flex items-center justify-between">
+<span class="font-label text-[10px] tracking-widest uppercase border-b border-white/20 pb-1 group-hover:border-white transition-all">Add to Portfolio</span>
+<span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-all duration-500">add_circle</span>
+</div>
+</div>
+</div>
+<!-- Smaller Grid Item -->
+<div class="group relative bg-surface-container-low p-8 transition-all duration-500 hover:bg-surface-container-highest cursor-pointer">
+<div class="flex flex-col h-full justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary mb-4 scale-125">auto_awesome</span>
+<h3 class="font-headline text-2xl mb-2">Discovery Fund</h3>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">Let our curators allocate your impact across emerging, high-potential non-profits.</p>
+</div>
+<div class="pt-8 flex items-center gap-4 text-secondary">
+<span class="font-label text-[10px] font-bold tracking-widest uppercase">Explore Allocation</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Multimedia Item -->
+<div class="group relative bg-primary-container p-1 overflow-hidden">
+<div class="relative bg-[#0D1B2A] h-full p-8 flex flex-col justify-center items-center text-center">
+<div class="absolute top-0 right-0 p-4">
+<span class="text-[10px] text-on-primary-container font-label tracking-widest border border-on-primary-container/20 px-2 py-1 uppercase">Limited Edition</span>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed-dim text-4xl mb-6">workspace_premium</span>
+<h3 class="font-headline text-white text-2xl mb-4 italic">Legacy Endowment</h3>
+<p class="font-body text-xs text-on-primary-container max-w-[200px] mb-8">Establish a named scholarship or research chair in perpetuity.</p>
+<button class="bg-secondary-fixed text-on-secondary-fixed px-8 py-3 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-white transition-colors duration-300">Inquire Registry</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar: Collection Registry -->
+<aside class="col-span-12 lg:col-span-4">
+<div class="sticky top-32 bg-surface-container-low p-10 border-l border-outline-variant/10 min-h-[716px] flex flex-col">
+<div class="mb-12">
+<h2 class="font-headline text-3xl mb-1 italic">Giving Portfolio</h2>
+<p class="font-label text-[10px] tracking-widest uppercase opacity-50">Transaction ID: #PX-88219</p>
+</div>
+<!-- Registry Items (The Live Ledger) -->
+<div class="flex-grow space-y-8 overflow-y-auto pr-4">
+<!-- Item 1 -->
+<div class="flex justify-between items-start group">
+<div class="max-w-[70%]">
+<h4 class="font-headline text-lg italic group-hover:text-secondary transition-colors cursor-default">Pure Water Access</h4>
+<p class="font-body text-[11px] text-on-surface-variant uppercase tracking-tighter mt-1">One-time Allocation</p>
+</div>
+<div class="text-right">
+<span class="font-headline text-xl">$1,250</span>
+<button class="block text-[10px] text-error mt-1 opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-widest">Remove</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex justify-between items-start group">
+<div class="max-w-[70%]">
+<h4 class="font-headline text-lg italic group-hover:text-secondary transition-colors cursor-default">Urban Literacy Lab</h4>
+<p class="font-body text-[11px] text-on-surface-variant uppercase tracking-tighter mt-1">Monthly Sustainer</p>
+</div>
+<div class="text-right">
+<span class="font-headline text-xl">$450</span>
+<button class="block text-[10px] text-error mt-1 opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-widest">Remove</button>
+</div>
+</div>
+<!-- Visual Feedback Filler -->
+<div class="border-t border-outline-variant/20 pt-8 mt-4 animate-pulse">
+<div class="flex justify-between items-center opacity-30">
+<div class="h-4 w-32 bg-surface-container-highest"></div>
+<div class="h-4 w-12 bg-surface-container-highest"></div>
+</div>
+</div>
+</div>
+<!-- Summary & CTA -->
+<div class="pt-12 border-t border-on-surface/5 mt-auto">
+<div class="flex justify-between items-baseline mb-2">
+<span class="font-label text-xs uppercase tracking-widest opacity-60">Subtotal Impact</span>
+<span class="font-headline text-2xl">$1,700.00</span>
+</div>
+<div class="flex justify-between items-baseline mb-8">
+<span class="font-label text-xs uppercase tracking-widest opacity-60">Admin Endowment (3%)</span>
+<span class="font-body text-sm font-bold">$51.00</span>
+</div>
+<div class="bg-primary-container p-1 mb-6">
+<div class="bg-primary p-6 text-center">
+<span class="font-label text-[10px] text-secondary-fixed uppercase tracking-[0.3em] mb-2 block">Finalize Collection</span>
+<span class="font-headline text-white text-3xl font-light">$1,751.00</span>
+</div>
+</div>
+<button onclick="window.location.href='impact_dashboard.html'" class="w-full bg-secondary text-on-secondary py-5 font-bold uppercase tracking-widest text-xs rounded-sm hover:bg-[#1e4a3b] transition-all flex justify-center items-center gap-2 group">
+                        Proceed to Ledger
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</aside>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0D1B2A] text-white w-full py-12 px-12 border-t border-white/10">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-[1920px] mx-auto gap-8">
+<span class="font-serif italic text-white text-xl">Digital Gallery of Impact</span>
+<div class="flex gap-12">
+<a class="font-sans text-xs tracking-wider text-white/40 hover:text-white transition-opacity" href="#">Privacy Policy</a>
+<a class="font-sans text-xs tracking-wider text-white/40 hover:text-white transition-opacity" href="#">Terms of Service</a>
+<a class="font-sans text-xs tracking-wider text-white/40 hover:text-white transition-opacity" href="#">Annual Report</a>
+<a class="font-sans text-xs tracking-wider text-white/40 hover:text-white transition-opacity" href="#">Contact</a>
+</div>
+<p class="font-sans text-xs tracking-wider text-white/40">© 2024 Digital Gallery of Impact. All rights reserved.</p>
+</div>
+</footer>
+<!-- Floating Component Anchor (Suppressed for focused flow) -->
+<div class="hidden">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</div>
+</body></html>
